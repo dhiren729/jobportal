@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Recruiter Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+    <div class="card-body">
+        <h2>Recruiter Dashboard</h2>
+
+        <p>Welcome, <strong>{{ request.user.username }}</strong> 👋</p>
+
+        <p>Email: {{ request.user.email }}</p>
+
+        <p>Role: {{ request.user.role }}</p>
+
+        <hr>
+
+        <p>This is the Recruiter Dashboard.</p>
+    </div>
+</div>
+
+{% endblock %}
