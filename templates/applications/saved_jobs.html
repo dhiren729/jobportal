@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container mt-4">
+  <h2>Saved Jobs</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Job</th>
+
+        <th>Company</th>
+
+        <th>Saved On</th>
+
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for item in saved_jobs %}
+
+      <tr>
+        <td>{{ item.job.title }}</td>
+
+        <td>{{ item.job.company.company_name }}</td>
+
+        <td>{{ item.created_at|date:"d M Y" }}</td>
+
+        <td>
+          <a
+            href="{% url 'remove_saved_job' item.job.id %}"
+            class="btn btn-danger btn-sm"
+          >
+            Remove
+          </a>
+        </td>
+      </tr>
+
+      {% empty %}
+
+      <tr>
+        <td colspan="4">No saved jobs.</td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

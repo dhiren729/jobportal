@@ -1,5 +1,67 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Django
+*.log
+local_settings.py
 db.sqlite3
+/media
+/staticfiles
 .env
-media/
+/logs
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Docker
+.dockerignore
+
+# OS
+Thumbs.db
+
+#additional files
+DEPLOYMENT.md
+IMPROVEMENTS.md
+setup.bat
+setup.sh
+ERROR_FIX_GUIDE.md
+FINAL_CHECKLIST.md
+QUICKSTART.md
+DASHBOARD_IMPROVEMENTS.md
+FILE_NAVIGATION_GUIDE.md
+FINAL_STATUS_REPORT.md
+PROJECT_COMPLETION_SUMMARY.md
+START_HERE.md
+

@@ -1,0 +1,23 @@
+{% extends "base.html" %} {% block title %} Create Company {% endblock %} {%
+block content %}
+
+<div class="container py-5">
+  <div class="card shadow">
+    <div class="card-header">
+      {% if is_edit %}
+      <h3>Edit Company</h3>
+      {% else %}
+      <h3>Create Company</h3>
+      {% endif %}
+    </div>
+
+    <div class="card-body">
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %} {{ form.as_p }} {% if is_edit %} Update Company 
+        {%else%} Save Company {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

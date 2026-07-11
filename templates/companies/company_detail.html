@@ -1,0 +1,82 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-body">
+      {% if company.logo %}
+      <img src="{{ company.logo.url }}" width="120" class="mb-3" />
+      {% endif %}
+
+      <h2>{{ company.company_name }}</h2>
+
+      <p><strong>Industry:</strong> {{ company.get_industry_display }}</p>
+
+      <p>
+        <strong>Location:</strong>
+
+        {{ company.city }}, {{ company.state }}, {{ company.country }}
+      </p>
+
+      <p>{{ company.description }}</p>
+
+      {% if company.website %}
+      <a
+        href="{{ company.website }}"
+        target="_blank"
+        class="btn btn-outline-primary"
+      >
+        Visit Website
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <hr />
+
+  <h3>Open Jobs</h3>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Title</th>
+
+        <th>Location</th>
+
+        <th>Deadline</th>
+
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for job in jobs %}
+
+      <tr>
+        <td>{{ job.title }}</td>
+
+        <td>{{ job.location }}</td>
+
+        <td>{{ job.deadline }}</td>
+
+        <td>
+          <a
+            href="{% url 'job_detail' job.slug %}"
+            class="btn btn-sm btn-primary"
+          >
+            View Job
+          </a>
+        </td>
+      </tr>
+
+      {% empty %}
+
+      <tr>
+        <td colspan="4">No active jobs available.</td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

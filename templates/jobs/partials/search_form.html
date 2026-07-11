@@ -1,0 +1,68 @@
+<form method="get" class="search-form">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label" for="search">
+        <i class="fas fa-search"></i> Job Title or Keyword
+      </label>
+      <input
+        type="text"
+        id="search"
+        name="search"
+        value="{{ search }}"
+        class="form-control"
+        placeholder="Search jobs..."
+      />
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label" for="category">
+        <i class="fas fa-tag"></i> Category
+      </label>
+      <select name="category" id="category" class="form-select">
+        <option value="">All Categories</option>
+        {% for category in categories %}
+        <option
+          value="{{ category.id }}"
+          {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+        >
+          {{ category.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label" for="job_type">
+        <i class="fas fa-briefcase"></i> Job Type
+      </label>
+      <select name="job_type" id="job_type" class="form-select">
+        <option value="">All Types</option>
+        <option value="FULL_TIME" {% if selected_job_type == 'FULL_TIME' %}selected{% endif %}>Full Time</option>
+        <option value="PART_TIME" {% if selected_job_type == 'PART_TIME' %}selected{% endif %}>Part Time</option>
+        <option value="INTERNSHIP" {% if selected_job_type == 'INTERNSHIP' %}selected{% endif %}>Internship</option>
+        <option value="CONTRACT" {% if selected_job_type == 'CONTRACT' %}selected{% endif %}>Contract</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label" for="work_mode">
+        <i class="fas fa-laptop-house"></i> Work Mode
+      </label>
+      <select name="work_mode" id="work_mode" class="form-select">
+        <option value="">All Modes</option>
+        <option value="REMOTE" {% if selected_work_mode == 'REMOTE' %}selected{% endif %}>Remote</option>
+        <option value="HYBRID" {% if selected_work_mode == 'HYBRID' %}selected{% endif %}>Hybrid</option>
+        <option value="ONSITE" {% if selected_work_mode == 'ONSITE' %}selected{% endif %}>On-site</option>
+      </select>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end gap-2">
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="fas fa-search"></i> Search
+      </button>
+      <a href="{% url 'job_list' %}" class="btn btn-secondary">
+        <i class="fas fa-redo"></i> Reset
+      </a>
+    </div>
+  </div>
+</form>

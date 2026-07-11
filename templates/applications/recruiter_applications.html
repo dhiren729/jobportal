@@ -1,0 +1,60 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="container mt-4">
+  <h2>{{ job.title }}</h2>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Candidate</th>
+
+        <th>Email</th>
+
+        <th>Status</th>
+
+        <th>Resume</th>
+
+        <th>Applied</th>
+
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for application in applications %}
+
+      <tr>
+        <td>{{ application.candidate.username }}</td>
+
+        <td>{{ application.candidate.email }}</td>
+
+        <td>{{ application.get_status_display }}</td>
+
+        <td>
+          <a href="{{ application.resume.url }}"> Download </a>
+        </td>
+
+        <td>{{ application.applied_at }}</td>
+
+        <td>
+          <a
+            href="{% url 'update_application' application.id %}"
+            class="btn btn-warning btn-sm"
+          >
+            Update Status
+          </a>
+        </td>
+      </tr>
+
+      {% empty %}
+
+      <tr>
+        <td colspan="5">No applications yet.</td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

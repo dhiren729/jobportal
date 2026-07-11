@@ -110,7 +110,16 @@ class Job(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)
+  
+    class Meta:
+     ordering = ["-created_at"]
 
+     indexes = [
+        models.Index(fields=["is_active"]),
+        models.Index(fields=["created_at"]),
+        models.Index(fields=["deadline"]),
+        models.Index(fields=["location"]),
+    ]
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)

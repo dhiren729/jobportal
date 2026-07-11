@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Jobs - Career Hub{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+  <h1><i class="fas fa-briefcase"></i> Discover Your Dream Job</h1>
+  <p>Browse thousands of job opportunities and find the perfect match for your career</p>
+</div>
+
+<div class="container py-4">
+  {% include "jobs/partials/search_form.html" %}
+
+  <div class="mt-4">
+    <h3 class="mb-4">
+      <i class="fas fa-list"></i> Latest Job Postings
+    </h3>
+    <div id="job-results">
+      {% include "jobs/partials/job_cards.html" %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

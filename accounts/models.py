@@ -8,10 +8,13 @@ from django.contrib.auth.models import AbstractUser
 #model for login and registration
 class User(AbstractUser):
 
-    ROLE_CHOICES = (
-        ('candidate', 'Candidate'),
-        ('recruiter', 'Recruiter'),
-    )
+    ROLE_CANDIDATE = "candidate"
+    ROLE_RECRUITER = "recruiter"
+
+    ROLE_CHOICES = [
+        (ROLE_CANDIDATE, "Candidate"),
+        (ROLE_RECRUITER, "Recruiter"),
+    ]
 
     role = models.CharField(
         max_length=20,

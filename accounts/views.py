@@ -2,9 +2,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from .models import CandidateProfile
+from .models import CandidateProfile, User
 from .forms import CandidateProfileForm
-
 from .forms import RegisterForm
 
 
@@ -106,7 +105,7 @@ def recruiter_dashboard(request):
 @login_required
 def dashboard(request):
 
-    if request.user.role == "candidate":
+    if request.user.role == User.ROLE_RECRUITER:
         return redirect("candidate_dashboard")
 
     return redirect("recruiter_dashboard")

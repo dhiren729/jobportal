@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block title %} Apply Job {% endblock %} {% block
+content %}
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header">
+      <h3>Apply for {{ job.title }}</h3>
+    </div>
+
+    <div class="card-body">
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %} {{ form.as_p }}
+
+        <button class="btn btn-primary">Submit Application</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
