@@ -1,5 +1,5 @@
-{% extends "base.html" %} {% block title %} Create Company {% endblock %} {%
-block content %}
+{% extends "base.html" %} {% block title %} Create Company {% endblock %} 
+{% block content %}
 
 <div class="container py-5">
   <div class="card shadow">
@@ -13,8 +13,12 @@ block content %}
 
     <div class="card-body">
       <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %} {{ form.as_p }} {% if is_edit %} Update Company 
-        {%else%} Save Company {% endif %}
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary mt-3">
+          {% if is_edit %}Update Company{% else %}Save Company{% endif %}
+        </button>
       </form>
     </div>
   </div>

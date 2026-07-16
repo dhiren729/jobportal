@@ -66,6 +66,10 @@ class Company(models.Model):
 
     country = models.CharField(max_length=100)
 
+    # A company must be reviewed by a staff member before its jobs can be
+    # published on the portal.
+    is_approved = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)

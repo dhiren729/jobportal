@@ -23,7 +23,7 @@ def get_dashboard_stats(company):
                 "id",
                 filter=Q(is_active=True),
             ),
-            closed_jobs=Count(
+            inactive_jobs=Count(
                 "id",
                 filter=Q(is_active=False),
             ),
@@ -36,4 +36,5 @@ def get_company_public(company_id):
     return get_object_or_404(
         Company.objects.prefetch_related("jobs"),
         id=company_id,
+        is_approved=True,
     )

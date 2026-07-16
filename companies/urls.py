@@ -10,22 +10,22 @@ urlpatterns = [
 
     path(
         "detail/",
-        views.company_detail,
-        name="company_detail",
+        views.my_company_detail,
+        name="my_company_detail",
     ),
     path(
-         "edit/",
-         views.edit_company,
-         name="edit_company",
+        "edit/",
+        views.edit_company,
+        name="edit_company",
     ),
     path(
        "dashboard/",
         views.company_dashboard,
         name="company_dashboard",
     ),
-      path(
-      "<int:company_id>/",
-       views.company_detail,
-       name="company_detail",
+    path(
+       "<int:company_id>/",
+        views.company_detail,
+        name="company_detail",
     ),
 ]

@@ -7,6 +7,8 @@ from .models import Company
 class CompanyAdmin(admin.ModelAdmin):
     list_display = (
         "company_name",
+        "owner",
+        "is_approved",
         "industry",
         "city",
         "country",
@@ -18,6 +20,13 @@ class CompanyAdmin(admin.ModelAdmin):
     )
 
     list_filter = (
+        "is_approved",
         "industry",
         "country",
     )
+
+    actions = ("approve_companies",)
+
+    @admin.action(description="Approve selected companies")
+    def approve_companies(self, request, queryset):
+        queryset.update(is_approved=True)

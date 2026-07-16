@@ -6,7 +6,7 @@ from django.db.models import Q, Count
 def get_active_jobs(search=None, category=None):
     queryset = (
         Job.objects
-        .filter(is_active=True)
+        .filter(is_active=True, is_approved=True, company__is_approved=True)
         .select_related("company", "category")
         .prefetch_related("skills")
         .order_by("-created_at")
@@ -32,6 +32,8 @@ def get_job_by_slug(slug):
         ).prefetch_related("skills"),
         slug=slug,
         is_active=True,
+        is_approved=True,
+        company__is_approved=True,
     )
 def get_categories():
     return Category.objects.order_by("name")

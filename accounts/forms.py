@@ -97,24 +97,43 @@ class CandidateProfileForm(forms.ModelForm):
     
     def clean_profile_picture(self):
      picture = self.cleaned_data.get("profile_picture")
-
+ 
      if not picture:
         return picture
-
+ 
      allowed_extensions = [".jpg", ".jpeg", ".png", ".webp"]
-
+ 
      extension = Path(picture.name).suffix.lower()
-
+ 
      if extension not in allowed_extensions:
         raise forms.ValidationError(
             "Only JPG, JPEG, PNG and WEBP images are allowed."
         )
-
+ 
      max_size = 2 * 1024 * 1024  # 2 MB
-
+ 
      if picture.size > max_size:
         raise forms.ValidationError(
             "Image size must not exceed 2 MB."
         )
-
+ 
      return picture
+
+
+class RecruiterProfileForm(forms.ModelForm):
+
+    class Meta:
+       model = User
+       fields = [
+           "username",
+           "first_name",
+           "last_name",
+           "email",
+       ]
+
+       widgets = {
+           "username": forms.TextInput(attrs={"class": "form-control", "placeholder": "Username"}),
+           "first_name": forms.TextInput(attrs={"class": "form-control", "placeholder": "First Name"}),
+           "last_name": forms.TextInput(attrs={"class": "form-control", "placeholder": "Last Name"}),
+           "email": forms.EmailInput(attrs={"class": "form-control", "placeholder": "Email Address"}),
+       }

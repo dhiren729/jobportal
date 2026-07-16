@@ -7,10 +7,18 @@ class CompanyForm(forms.ModelForm):
     class Meta:
         model = Company
 
-        exclude = (
-            "user",
-            "created_at",
-            "updated_at",
+        fields = (
+            "company_name",
+            "logo",
+            "website",
+            "industry",
+            "company_size",
+            "founded_year",
+            "description",
+            "address",
+            "city",
+            "state",
+            "country",
         )
 
         widgets = {
@@ -29,8 +37,8 @@ class CompanyForm(forms.ModelForm):
                 "placeholder": "https://example.com",
             }),
 
-            "industry": forms.TextInput(attrs={
-                "class": "form-control",
+            "industry": forms.Select(attrs={
+                "class": "form-select",
             }),
 
             "company_size": forms.Select(attrs={
@@ -41,7 +49,8 @@ class CompanyForm(forms.ModelForm):
                 "class": "form-control",
             }),
 
-            "location": forms.TextInput(attrs={
+            "address": forms.Textarea(attrs={
                 "class": "form-control",
+                "rows": 3,
             }),
         }

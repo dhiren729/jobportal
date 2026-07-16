@@ -70,11 +70,16 @@ def create_job(request):
 
     company = get_company_for_user(request.user)
 
+    if not company.is_approved:
+        messages.warning(
+            request,
+            "Your company must be approved by an admin before you can post jobs."
+        )
+        return redirect("my_company_detail")
+
     if request.method == "POST":
 
-        form = JobForm(
-            request.POST,
-        )
+        form = JobForm(request.POST)
 
         if form.is_valid():
 
@@ -85,13 +90,15 @@ def create_job(request):
 
             messages.success(
                 request,
-                "Job posted successfully."
+                "Job submitted successfully and is awaiting admin approval."
             )
 
             return redirect("company_dashboard")
 
-    else:
+        else:
+            print(form.errors)
 
+    else:
         form = JobForm()
 
     return render(
@@ -102,7 +109,6 @@ def create_job(request):
             "is_edit": False,
         },
     )
-
 @recruiter_required
 def edit_job(request, job_id):
 
@@ -126,7 +132,7 @@ def edit_job(request, job_id):
 
             messages.success(
                 request,
-                "Job updated successfully."
+                "Job update submitted and is awaiting admin approval."
             )
 
             return redirect("manage_jobs")

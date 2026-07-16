@@ -3,7 +3,7 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import CandidateProfile, User
-from .forms import CandidateProfileForm
+from .forms import CandidateProfileForm, RecruiterProfileForm
 from .forms import RegisterForm
 
 
@@ -27,7 +27,7 @@ def register_view(request):
             if user.role == "candidate":
                 return redirect("candidate_dashboard")
 
-            return redirect("recruiter_dashboard")
+            return redirect("company_dashboard")
 
     else:
         form = RegisterForm()
@@ -62,7 +62,7 @@ def login_view(request):
             if user.role == "candidate":
                 return redirect("candidate_dashboard")
 
-            return redirect("recruiter_dashboard")
+            return redirect("company_dashboard")
 
         messages.error(request, "Invalid username or password.")
 
@@ -96,23 +96,24 @@ def recruiter_dashboard(request):
     if request.user.role != "recruiter":
         return redirect("login")
 
-    return render(
-        request,
-        "accounts/recruiter_dashboard.html"
-    )
+    # Keep the legacy recruiter URL working while using the dashboard that
+    # contains the recruiter's job postings and approval statuses.
+    return redirect("company_dashboard")
 
 
 @login_required
 def dashboard(request):
-
     if request.user.role == User.ROLE_RECRUITER:
-        return redirect("candidate_dashboard")
+        return redirect("company_dashboard")
 
-    return redirect("recruiter_dashboard")
+    return redirect("candidate_dashboard")
+
 
 @login_required
 def profile_view(request):
-    profile = request.user.candidate_profile
+    profile = None
+    if request.user.role == User.ROLE_CANDIDATE:
+        profile = request.user.candidate_profile
 
     return render(
         request,
@@ -125,41 +126,55 @@ def profile_view(request):
 
 @login_required
 def edit_profile(request):
-    profile = request.user.candidate_profile
+    if request.user.role == User.ROLE_CANDIDATE:
+        profile = request.user.candidate_profile
 
-    if request.method == "POST":
-        form = CandidateProfileForm(
-            request.POST,
-            request.FILES,
-            instance=profile,
-        )
-
-        if form.is_valid():
-            form.save()
-
-            messages.success(
-                request,
-                "Profile updated successfully."
+        if request.method == "POST":
+            form = CandidateProfileForm(
+                request.POST,
+                request.FILES,
+                instance=profile,
             )
 
-            if request.headers.get("HX-Request"):
-             return render(
-        request,
-        "accounts/partials/profile_card.html",
-        {
-            "profile": profile,
-        },
-    )
+            if form.is_valid():
+                form.save()
 
-        return redirect("profile")
+                messages.success(
+                    request,
+                    "Profile updated successfully."
+                )
 
+                if request.headers.get("HX-Request"):
+                    return render(
+                        request,
+                        "accounts/partials/profile_card.html",
+                        {
+                            "profile": profile,
+                        },
+                    )
+
+                return redirect("profile")
+        else:
+            form = CandidateProfileForm(instance=profile)
     else:
-        form = CandidateProfileForm(instance=profile)
+        if request.method == "POST":
+            form = RecruiterProfileForm(
+                request.POST,
+                instance=request.user,
+            )
+
+            if form.is_valid():
+                form.save()
+                messages.success(request, "Profile updated successfully.")
+                return redirect("profile")
+        else:
+            form = RecruiterProfileForm(instance=request.user)
 
     return render(
         request,
         "accounts/edit_profile.html",
         {
             "form": form,
+            "is_recruiter": request.user.role == User.ROLE_RECRUITER,
         },
     )

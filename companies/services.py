@@ -9,5 +9,7 @@ def create_company(form, user):
 
 
 def update_company(form):
-    company = form.save()
+    company = form.save(commit=False)
+    company.is_approved = False
+    company.save()
     return company

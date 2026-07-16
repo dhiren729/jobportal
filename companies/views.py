@@ -3,20 +3,20 @@ from django.shortcuts import get_object_or_404, redirect, render
 from accounts.decorators import recruiter_required
 from .forms import CompanyForm
 from .models import Company
-from .selectors import  get_company_for_user,get_dashboard_stats,get_company_public
-from .services import update_company, create_company
+from .selectors import get_company_for_user, get_dashboard_stats, get_company_public
+from .services import update_company, create_company as create_company_service
 from applications.selectors import get_recruiter_dashboard, get_application_status_chart
-from jobs.selectors import get_job_category_chart
+from jobs.selectors import get_job_category_chart, get_jobs_for_company
 # Create your views here.
 @recruiter_required
 def create_company(request):
 
-    if Company.objects.filter(user=request.user).exists():
+    if Company.objects.filter(owner=request.user).exists():
         messages.info(
             request,
             "You already have a company profile."
         )
-        return redirect("company_detail")
+        return redirect("my_company_detail")
 
     if request.method == "POST":
 
@@ -26,17 +26,17 @@ def create_company(request):
         )
 
         if form.is_valid():
-         create_company(
-            form=form,
-            user=request.user,
+            create_company_service(
+                form=form,
+                user=request.user,
             )
 
-        messages.success(
+            messages.success(
                 request,
-                "Company created successfully."
+                "Company submitted successfully and is awaiting admin approval."
             )
 
-        return redirect("company_detail")
+            return redirect("my_company_detail")
 
     else:
         form = CompanyForm()
@@ -51,11 +51,10 @@ def create_company(request):
 
 
 @recruiter_required
-def company_detail(request):
-
+def my_company_detail(request):
     company = get_object_or_404(
         Company,
-        user=request.user
+        owner=request.user
     )
 
     return render(
@@ -86,10 +85,10 @@ def edit_company(request):
 
             messages.success(
                 request,
-                "Company updated successfully."
+                "Company update submitted and is awaiting admin approval."
             )
 
-            return redirect("company_detail")
+            return redirect("my_company_detail")
 
     else:
 
@@ -110,7 +109,14 @@ def edit_company(request):
 
 @recruiter_required
 def dashboard(request):
-    company = get_company_for_user(request.user)
+    try:
+        company = get_company_for_user(request.user)
+    except Exception:
+        messages.info(
+            request,
+            "Please create your company profile before viewing the recruiter dashboard."
+        )
+        return redirect("create_company")
 
     stats = get_dashboard_stats(company)
 
@@ -123,12 +129,17 @@ def dashboard(request):
         },
     )
 
+
 @recruiter_required
 def company_dashboard(request):
-
-    company = get_company_for_user(
-        request.user
-    )
+    try:
+        company = get_company_for_user(request.user)
+    except Exception:
+        messages.info(
+            request,
+            "Please create your company profile before viewing the recruiter dashboard."
+        )
+        return redirect("create_company")
 
     dashboard = get_recruiter_dashboard(
         company
@@ -141,6 +152,7 @@ def company_dashboard(request):
     application_chart = get_application_status_chart(company)
 
     category_chart = get_job_category_chart(company)
+    recent_jobs = get_jobs_for_company(company)[:5]
 
     context = {
       **dashboard,
@@ -148,6 +160,7 @@ def company_dashboard(request):
       "company": company,
       "application_chart": application_chart,
       "category_chart": category_chart,
+      "recent_jobs": recent_jobs,
     }
 
     return render(
@@ -161,7 +174,7 @@ def company_detail(request, company_id):
 
     jobs = (
         company.jobs
-        .filter(is_active=True)
+        .filter(is_active=True, is_approved=True)
         .order_by("-created_at")
     )
 

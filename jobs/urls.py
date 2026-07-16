@@ -7,27 +7,27 @@ urlpatterns = [
          name="job_list"
          ),
     path(
-         "<slug:slug>/",
-         views.job_detail,
-        name="job_detail",
-       ),
-    path(
-        "create/",
-        views.create_job,
-        name="create_job",
-     ),
-     path(
-         "<int:job_id>/edit/",
-          views.edit_job,
-          name="edit_job",
-     ),
-     path("manage/",
-          views.manage_jobs,
-          name="manage_jobs",
-     ),
-     path(
+       "create/",
+       views.create_job,
+       name="create_job",
+    ),
+   path("manage/",
+        views.manage_jobs,
+        name="manage_jobs",
+    ),
+   path(
+        "<int:job_id>/edit/",
+         views.edit_job,
+         name="edit_job",
+    ),
+   path(
         "<int:job_id>/delete/",
         views.delete_job,
         name="delete_job",
-    ),
+     ),
+   path(
+        "<slug:slug>/",
+        views.job_detail,
+        name="job_detail",
+   ),
 ]

@@ -20,7 +20,6 @@ class JobForm(forms.ModelForm):
     "vacancies",
     "location",
     "deadline",
-    "is_active",
 ]
 
         widgets = {
@@ -32,13 +31,11 @@ class JobForm(forms.ModelForm):
             "salary_max": forms.NumberInput(attrs={"class": "form-control", "step": "0.01", "min": "0"}),
             "responsibilities": forms.Textarea(attrs={"class": "form-control"}),
             "requirements": forms.Textarea(attrs={"class": "form-control"}),
-            "skills": forms.Textarea(attrs={"class": "form-control"}),
+            "skills": forms.SelectMultiple(attrs={"class": "form-control"}),
             "experience_min": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
             "experience_max": forms.NumberInput(attrs={"class": "form-control", "min": "0"}),
             "job_type": forms.Select(attrs={"class": "form-control"}),  
             "work_mode": forms.Select(attrs={"class": "form-control"}),
             "vacancies": forms.NumberInput(attrs={"class": "form-control", "min": "1"}),
             "deadline": forms.DateInput(attrs={"class": "form-control", "type": "date"}),   
-            "is_active": forms.CheckboxInput(attrs={"class": "form-check-input"}),
-
         }

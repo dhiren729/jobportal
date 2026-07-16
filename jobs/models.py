@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils.text import slugify
 from companies.models import Company
-
+from django.conf import settings
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -39,7 +39,11 @@ class Job(models.Model):
         ("HYBRID", "Hybrid"),
         ("ONSITE", "On-site"),
     ]
-
+    STATUS_CHOICES = [
+    ("PENDING", "Pending"),
+    ("APPROVED", "Approved"),
+    ("REJECTED", "Rejected"),
+   ]
     company = models.ForeignKey(
         Company,
         on_delete=models.CASCADE,
@@ -107,9 +111,31 @@ class Job(models.Model):
 
     is_active = models.BooleanField(default=True)
 
+    # Recruiters submit jobs for review; staff approve them from Django admin.
+    is_approved = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)
+
+    status = models.CharField(
+    max_length=20,
+    choices=STATUS_CHOICES,
+    default="PENDING",
+)
+
+    approved_by = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name="approved_jobs",
+)
+
+    approved_at = models.DateTimeField(
+    null=True,
+    blank=True,
+)
   
     class Meta:
      ordering = ["-created_at"]
